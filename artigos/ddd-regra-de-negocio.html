@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu if de status está em seis lugares. DDD começa por aí — Matheus Alves</title>
+    <meta name="description" content="Como tirar a regra de negócio dos controllers e colocá-la onde ela não pode ser burlada.">
+    <meta property="og:title" content="Seu if de status está em seis lugares. DDD começa por aí — Matheus Alves">
+    <meta property="og:description" content="Como tirar a regra de negócio dos controllers e colocá-la onde ela não pode ser burlada.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/ddd-regra-de-negocio.html">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article">
+            <a href="index.html">← Artigos</a>
+            <h1>Seu if de status está em seis lugares. DDD começa por aí</h1>
+            <p class="article__meta">DDD · Arquitetura · PHP · 2 min de leitura</p>
+            <p class="article__lead">DDD sem cerimônia: um objeto que se recusa a ficar em estado inválido.</p>
+
+<p>Chega um pedido: “pedido confirmado não pode mais mudar”. Você põe um <code>if</code> no controller. Semanas depois, alguém cria uma importação em lote, ou um comando, ou um endpoint novo. Nenhum deles tem o <code>if</code>.</p>
+<h2>A regra existe, mas não mora em lugar nenhum</h2>
+<p>Quando o modelo só guarda dados, cada ponto de entrada precisa lembrar das regras. Basta um esquecer. E quem chega ao time descobre o negócio lendo controllers.</p>
+<h2>A virada: quem tem o dado protege a regra</h2>
+<p>Domain-Driven Design é modelar o software a partir do negócio, com as palavras dele. O primeiro passo prático é pequeno: o estado fica privado e só muda por métodos que têm nome de ação.</p>
+<h2>Exemplo didático</h2>
+<pre><code>final class Pedido
+{
+    private array $itens = [];
+    private string $status = 'rascunho';
+
+    public function adicionar(string $produto, int $quantidade, int $precoEmCentavos): void
+    {
+        if ($this-&gt;status !== 'rascunho') {
+            throw new DomainException('Pedido confirmado não muda.');
+        }
+        if ($quantidade &lt; 1) {
+            throw new DomainException('Quantidade precisa ser positiva.');
+        }
+        $this-&gt;itens[] = [$produto, $quantidade, $precoEmCentavos];
+    }
+
+    public function confirmar(): void
+    {
+        if ($this-&gt;itens === []) {
+            throw new DomainException('Pedido sem itens não pode ser confirmado.');
+        }
+        $this-&gt;status = 'confirmado';
+    }
+
+    public function total(): int
+    {
+        return array_sum(array_map(fn (array $i) =&gt; $i[1] * $i[2], $this-&gt;itens));
+    }
+}</code></pre>
+<p>E o uso:</p>
+<pre><code>$pedido = new Pedido();
+$pedido-&gt;adicionar('Teclado', 2, 15000);
+$pedido-&gt;confirmar();
+echo $pedido-&gt;total(), PHP_EOL;
+
+try {
+    $pedido-&gt;adicionar('Mouse', 1, 8000);
+} catch (DomainException $e) {
+    echo $e-&gt;getMessage(), PHP_EOL;
+}</code></pre>
+<p>A saída:</p>
+<pre><code>30000
+Pedido confirmado não muda.</code></pre>
+<p>Não há <code>setStatus()</code>. Não dá para confirmar um pedido vazio nem alterar um confirmado, venha o código de onde vier. Os valores ficam em centavos, sem ponto flutuante.</p>
+<h2>O nome disso, para quando você for pesquisar</h2>
+<ul><li><strong>Entidade:</strong> tem identidade que continua a mesma enquanto os dados mudam.</li><li><strong>Objeto de valor:</strong> vale pelo conteúdo, como um valor em dinheiro.</li><li><strong>Agregado:</strong> um grupo que muda por uma única porta, no exemplo o Pedido e seus itens.</li><li><strong>Linguagem ubíqua:</strong> código e conversa usam as mesmas palavras.</li><li><strong>Contexto delimitado:</strong> “cliente” no faturamento e no suporte podem ser modelos diferentes.</li></ul>
+<h2>E o Eloquent?</h2>
+<p>Não é preciso reescrever o projeto. Comece movendo a regra para um método do model, como <code>confirmar()</code>, e pare de alterar o status por fora. Separar domínio e persistência é um passo posterior, só se a complexidade pedir.</p>
+<h2>Quando não usar</h2>
+<p>Um cadastro simples, sem regra, não ganha nada com camadas extras. DDD paga o custo onde o negócio é difícil e muda com frequência.</p>
+<h2>Para levar</h2>
+<ul><li>Procure um <code>if</code> repetido: ali há uma regra sem dono.</li><li>Troque <code>setStatus()</code> por verbos do negócio.</li><li>Teste a regra sem subir banco nem framework.</li></ul>
+            <div class="article__cta">
+                <p>Seu sistema tem regras espalhadas e medo de mexer? Posso ajudar a achar por onde começar.</p>
+                <a class="button" href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Li%20um%20artigo%20seu%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar comigo</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

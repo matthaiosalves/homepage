@@ -319,6 +319,19 @@ a.card:hover {
   font-size: 0.875rem;
 }
 
+.article__lead {
+  font-size: 1.15rem;
+  color: var(--title-color);
+}
+
+.article__cta {
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--surface-color);
+}
+
 .footer {
   padding-block: 2rem;
   border-top: 1px solid var(--border-color);

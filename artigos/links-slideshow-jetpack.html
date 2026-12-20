@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Links no bloco de Slideshow do Jetpack — Matheus Alves</title>
-    <meta name="description" content="A solução com ACF proposta à equipe do Jetpack.">
-    <meta property="og:title" content="Links no bloco de Slideshow do Jetpack — Matheus Alves">
-    <meta property="og:description" content="A solução com ACF proposta à equipe do Jetpack.">
+    <title>O slideshow não aceitava links. Em vez de esperar, propus um caminho — Matheus Alves</title>
+    <meta name="description" content="A solução com ACF que propus à equipe do Jetpack, e o que eu reforçaria nela.">
+    <meta property="og:title" content="O slideshow não aceitava links. Em vez de esperar, propus um caminho — Matheus Alves">
+    <meta property="og:description" content="A solução com ACF que propus à equipe do Jetpack, e o que eu reforçaria nela.">
     <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/links-slideshow-jetpack.html">
     <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
     <link rel="shortcut icon" href="../assets/img/fav.gif">
@@ -38,26 +38,24 @@
     <main class="container">
         <article class="article">
             <a href="index.html">← Artigos</a>
-            <h1>Links no bloco de Slideshow do Jetpack</h1>
-            <p class="article__meta">Open source · Jetpack · março de 2023</p>
+            <h1>O slideshow não aceitava links. Em vez de esperar, propus um caminho</h1>
+            <p class="article__meta">Open source · Jetpack · 1 min de leitura · <a href="https://github.com/Automattic/jetpack/issues/29305" target="_blank" rel="noopener">issue no GitHub</a></p>
+            <p class="article__lead">Uma contribuição que começou com um campo que não existia.</p>
 
-            <p>O bloco de Slideshow do Jetpack não oferecia um campo para colocar link em cada slide. Propus à equipe uma forma de resolver isso sem alterar o plugin.</p>
-
-            <h2>A ideia</h2>
-            <ul>
-                <li>Dar uma classe CSS própria ao bloco de slideshow.</li>
-                <li>Criar um campo no ACF com a lista de URLs.</li>
-                <li>Usar um shortcode no <code>functions.php</code> que entrega as URLs ao JavaScript.</li>
-                <li>No navegador, ligar o clique de cada slide à URL da mesma posição.</li>
-            </ul>
-
-            <h2>O resultado</h2>
-            <p>A equipe do Jetpack agradeceu, fechou a issue e a referenciou na <a href="https://github.com/Automattic/jetpack/issues/13760" target="_blank" rel="noopener">discussão original da funcionalidade</a>.</p>
-
-            <h2>Se for usar a solução</h2>
-            <p>O código da issue é um ponto de partida. Antes de levar para produção, gere o array com <code>wp_json_encode()</code> e valide cada URL com <code>esc_url_raw()</code>, em vez de concatenar os valores no script.</p>
-
-            <p><a href="https://github.com/Automattic/jetpack/issues/29305" target="_blank" rel="noopener">Ver a issue no GitHub</a></p>
+<p>Um slideshow na página inicial quase sempre precisa levar a algum lugar. O bloco do Jetpack não oferecia um campo para isso.</p>
+<h2>Sem editar o plugin</h2>
+<p>Alterar o código de um plugin de terceiros significa perder a mudança na próxima atualização. A saída foi fazer por fora:</p>
+<ul><li>uma classe CSS própria no bloco de slideshow;</li><li>um campo no ACF com a lista de URLs;</li><li>um shortcode no <code>functions.php</code> que entrega as URLs ao JavaScript;</li><li>no navegador, o clique de cada slide leva à URL da mesma posição.</li></ul>
+<h2>Levei a ideia a quem mantém o plugin</h2>
+<p>Publiquei a proposta no repositório do Jetpack, em março de 2023. A equipe agradeceu, fechou a issue e a referenciou na <a href="https://github.com/Automattic/jetpack/issues/13760" target="_blank" rel="noopener">discussão original da funcionalidade</a>.</p>
+<h2>Antes de usar em produção</h2>
+<p>O código é um ponto de partida. Gere o array com <code>wp_json_encode()</code> e valide cada URL com <code>esc_url_raw()</code>, em vez de concatenar valores no script. A ligação é por posição: a ordem das URLs precisa acompanhar a dos slides.</p>
+<h2>Para levar</h2>
+<ul><li>Estenda por fora antes de alterar código de terceiros.</li><li>Compartilhe a solução onde a dúvida está.</li><li>Diga também onde ela é frágil.</li></ul>
+            <div class="article__cta">
+                <p>Precisa estender um plugin sem perder as atualizações? Me chame.</p>
+                <a class="button" href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Li%20um%20artigo%20seu%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar comigo</a>
+            </div>
         </article>
     </main>
 

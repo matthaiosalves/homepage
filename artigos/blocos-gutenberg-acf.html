@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blocos Gutenberg que se registram sozinhos — Matheus Alves</title>
-    <meta name="description" content="Um tema WordPress com ACF PRO, Tailwind, Vite e gerador de blocos.">
-    <meta property="og:title" content="Blocos Gutenberg que se registram sozinhos — Matheus Alves">
-    <meta property="og:description" content="Um tema WordPress com ACF PRO, Tailwind, Vite e gerador de blocos.">
+    <title>Criar um bloco não deveria começar no functions.php — Matheus Alves</title>
+    <meta name="description" content="Um tema em que cada pasta é um bloco, com registro automático e gerador por linha de comando.">
+    <meta property="og:title" content="Criar um bloco não deveria começar no functions.php — Matheus Alves">
+    <meta property="og:description" content="Um tema em que cada pasta é um bloco, com registro automático e gerador por linha de comando.">
     <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/blocos-gutenberg-acf.html">
     <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
     <link rel="shortcut icon" href="../assets/img/fav.gif">
@@ -38,27 +38,31 @@
     <main class="container">
         <article class="article">
             <a href="index.html">← Artigos</a>
-            <h1>Blocos Gutenberg que se registram sozinhos</h1>
-            <p class="article__meta">WordPress · ACF · Vite</p>
+            <h1>Criar um bloco não deveria começar no functions.php</h1>
+            <p class="article__meta">WordPress · ACF · Vite · 1 min de leitura · <a href="https://github.com/matthaiosalves/wp-performance-theme" target="_blank" rel="noopener">código no GitHub</a></p>
+            <p class="article__lead">Convenção de pastas no lugar de registro manual, no wp-performance-theme.</p>
 
-            <p>Criar um bloco com ACF costuma repetir os mesmos passos: registrar, apontar o template, carregar CSS e JavaScript e ligar os campos. No wp-performance-theme, isso virou convenção de pastas.</p>
-
-            <h2>Uma pasta por bloco</h2>
+<p>Novo bloco: registrar, apontar o template, enfileirar CSS, enfileirar JavaScript, ligar os campos. Cinco chances de esquecer algo, repetidas a cada bloco.</p>
+<h2>A pasta é o registro</h2>
 <pre><code>blocks/hero/
   block.json
   render.php
   index.css
   index.js</code></pre>
-            <p>A classe <code>RegisterBlocks</code> percorre <code>blocks/</code> e registra cada pasta que tenha um <code>block.json</code>. O CSS e o JavaScript do bloco são enfileirados por ele, com a data de modificação do arquivo como versão. Se existir uma classe de campos com o nome correspondente (<code>HeroFields</code> para <code>hero</code>), ela também é registrada.</p>
-
-            <h2>Gerando um bloco novo</h2>
+<p>A classe <code>RegisterBlocks</code> percorre <code>blocks/</code> e registra cada pasta que tenha um <code>block.json</code>.</p>
+<h2>O resto vem de brinde</h2>
+<ul><li>CSS e JavaScript do bloco são enfileirados por ele, com a data de modificação do arquivo como versão, o que evita cache velho.</li><li>Uma classe de campos com o nome correspondente, como <code>HeroFields</code> para <code>hero</code>, é registrada junto.</li><li>Sem o ACF PRO ativo, o painel avisa em vez de o bloco falhar em silêncio.</li></ul>
+<h2>Um comando cria o próximo</h2>
 <pre><code>npm run make:block nome-do-bloco</code></pre>
-            <p>O comando cria a estrutura do bloco, sem registro manual depois.</p>
-
-            <h2>Build</h2>
-            <p>O Tailwind CSS cuida dos estilos e o Vite empacota os arquivos, com recarga automática no desenvolvimento. O tema exige PHP 8.0, WordPress 6.0 e ACF PRO.</p>
-
-            <p><a href="https://github.com/matthaiosalves/wp-performance-theme" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+<p>Tailwind CSS cuida dos estilos e o Vite empacota, com recarga automática no desenvolvimento. O tema exige PHP 8.0, WordPress 6.0 e ACF PRO.</p>
+<h2>O limite</h2>
+<p>Convenção só ajuda quem a conhece. Ela precisa estar no README, e um bloco fora do padrão vai pedir código explícito.</p>
+<h2>Para levar</h2>
+<ul><li>Passo repetido é candidato a convenção.</li><li>Versione assets pela data do arquivo.</li><li>Gerador de código mantém o time no mesmo formato.</li></ul>
+            <div class="article__cta">
+                <p>Precisa de um tema WordPress rápido de manter? Vamos conversar.</p>
+                <a class="button" href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Li%20um%20artigo%20seu%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar comigo</a>
+            </div>
         </article>
     </main>
 

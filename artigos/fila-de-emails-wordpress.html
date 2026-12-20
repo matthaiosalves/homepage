@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uma fila de e-mails no estilo do Laravel dentro do WordPress — Matheus Alves</title>
-    <meta name="description" content="Jobs, novas tentativas e WP-CLI no plugin QuicklyPHPMailer.">
-    <meta property="og:title" content="Uma fila de e-mails no estilo do Laravel dentro do WordPress — Matheus Alves">
-    <meta property="og:description" content="Jobs, novas tentativas e WP-CLI no plugin QuicklyPHPMailer.">
+    <title>O formulário disse “enviado”. O e-mail nunca chegou — Matheus Alves</title>
+    <meta name="description" content="Uma fila no estilo do Laravel dentro do WordPress, com novas tentativas e WP-CLI.">
+    <meta property="og:title" content="O formulário disse “enviado”. O e-mail nunca chegou — Matheus Alves">
+    <meta property="og:description" content="Uma fila no estilo do Laravel dentro do WordPress, com novas tentativas e WP-CLI.">
     <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/fila-de-emails-wordpress.html">
     <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
     <link rel="shortcut icon" href="../assets/img/fav.gif">
@@ -38,19 +38,16 @@
     <main class="container">
         <article class="article">
             <a href="index.html">← Artigos</a>
-            <h1>Uma fila de e-mails no estilo do Laravel dentro do WordPress</h1>
-            <p class="article__meta">WordPress · PHP</p>
+            <h1>O formulário disse “enviado”. O e-mail nunca chegou</h1>
+            <p class="article__meta">WordPress · PHP · 1 min de leitura · <a href="https://github.com/matthaiosalves/QuicklyPHPMailer" target="_blank" rel="noopener">código no GitHub</a></p>
+            <p class="article__lead">Como o QuicklyPHPMailer separa receber a mensagem de enviá-la.</p>
 
-            <p>Enviar e-mail durante a requisição do formulário deixa o visitante esperando o servidor SMTP e, se o envio falha, a mensagem pode se perder. No QuicklyPHPMailer, o formulário grava a mensagem numa fila e o envio acontece depois.</p>
-
-            <h2>Como o envio funciona</h2>
-            <ul>
-                <li>O envio usa o <code>wp_mail()</code> do WordPress, e o SMTP configurado vale só para os e-mails do plugin.</li>
-                <li>A fila fica em tabelas próprias. O WP-Cron processa lotes curtos, de até 20 jobs, e para de pegar novos depois de 30 segundos.</li>
-                <li>Cada job tem 3 tentativas. Esgotadas, ele fica listado no painel, onde pode ser reenviado ou excluído.</li>
-            </ul>
-
-            <h2>Um job</h2>
+<p>O visitante preenche o contato e espera. O servidor SMTP demora, ou recusa. Se o envio acontece dentro da requisição, o resultado é uma página lenta e, na falha, um contato perdido.</p>
+<h2>Receber e enviar são duas tarefas</h2>
+<p>O plugin grava a mensagem numa fila em tabelas próprias e responde. O envio vem depois, pelo <code>wp_mail()</code>, com o SMTP configurado valendo só para os e-mails do plugin.</p>
+<h2>Falhar passa a ser um estado, não um sumiço</h2>
+<p>Cada job tem 3 tentativas. Esgotadas, ele fica listado no painel, onde pode ser reenviado ou excluído. O WP-Cron processa lotes curtos, de até 20 jobs, e para de pegar novos depois de 30 segundos.</p>
+<h2>Criar um job é escrever uma classe</h2>
 <pre><code>final class AvisarCrm extends Job
 {
     public function __construct(private readonly int $leadId) {}
@@ -64,17 +61,19 @@
 }
 
 AvisarCrm::dispatch(42)-&gt;onQueue('alta')-&gt;delay(5 * MINUTE_IN_SECONDS);</code></pre>
-
-            <h2>Quando o WP-Cron não basta</h2>
-            <p>O WP-Cron depende de visitas. Para processar na hora, há um worker via WP-CLI, que pode rodar sob Supervisor ou systemd:</p>
+<h2>Quando o WP-Cron não basta</h2>
+<p>Ele depende de visitas. Para processar na hora, há um worker via WP-CLI, que pode rodar sob Supervisor ou systemd:</p>
 <pre><code>wp quickly queue:work --queue=alta,default
 wp quickly queue:failed
 wp quickly queue:retry all</code></pre>
-
-            <h2>Proteções do formulário</h2>
-            <p>Nonce, campo isca contra robôs e limite de 5 envios por IP a cada 10 minutos. A senha SMTP pode ficar numa constante no <code>wp-config.php</code>, fora do banco.</p>
-
-            <p><a href="https://github.com/matthaiosalves/QuicklyPHPMailer" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+<h2>Um formulário público precisa se defender</h2>
+<p>Nonce, campo isca contra robôs e limite de 5 envios por IP a cada 10 minutos. A senha SMTP pode ficar numa constante no <code>wp-config.php</code>, fora do banco.</p>
+<h2>Para levar</h2>
+<ul><li>Não faça o visitante esperar um serviço externo.</li><li>Guarde a falha onde alguém possa vê-la e reenviar.</li><li>Fila sem limite de tentativas é só um laço disfarçado.</li></ul>
+            <div class="article__cta">
+                <p>Seu site perde contatos ou depende de um SMTP instável? Vamos olhar o fluxo.</p>
+                <a class="button" href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Li%20um%20artigo%20seu%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar comigo</a>
+            </div>
         </article>
     </main>
 

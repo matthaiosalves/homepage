@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua planilha testa opções. Um otimizador prova qual é a melhor — Matheus Alves</title>
+    <meta name="description" content="Um modelo de programação inteira em Gurobi e Python, do problema ao resultado.">
+    <meta property="og:title" content="Sua planilha testa opções. Um otimizador prova qual é a melhor — Matheus Alves">
+    <meta property="og:description" content="Um modelo de programação inteira em Gurobi e Python, do problema ao resultado.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/gurobi-python-otimizacao.html">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article">
+            <a href="index.html">← Artigos</a>
+            <h1>Sua planilha testa opções. Um otimizador prova qual é a melhor</h1>
+            <p class="article__meta">Otimização · Gurobi · Python · 2 min de leitura</p>
+            <p class="article__lead">Como transformar uma distribuição de tarefas em um modelo matemático de poucas linhas.</p>
+
+<p>Quatro turmas, duas pessoas, cada uma com um limite de horas. Parece coisa para resolver no olho. Com quarenta turmas e vinte pessoas, ninguém mais sabe se a escala é boa ou apenas a primeira que coube.</p>
+<h2>O custo de “funciona assim”</h2>
+<p>Regras do tipo “pega quem estiver mais livre” decidem uma linha por vez. Uma escolha boa agora pode obrigar uma ruim depois, e a regra não volta atrás.</p>
+<h2>A virada: descreva o problema, não o passo a passo</h2>
+<p>Em programação matemática você declara três coisas, e o solver procura a melhor combinação:</p>
+<ul><li><strong>decisões:</strong> quem fica com qual turma;</li><li><strong>objetivo:</strong> minimizar o custo total das alocações;</li><li><strong>restrições:</strong> toda turma tem uma pessoa, e ninguém passa da carga.</li></ul>
+<h2>Os dados (exemplo didático)</h2>
+<p>Os números são fictícios. O custo pode representar deslocamento, preparo ou preferência.</p>
+<pre><code>import gurobipy as gp
+from gurobipy import GRB
+
+horas = {"T1": 20, "T2": 30, "T3": 25, "T4": 15}
+capacidade = {"Ana": 50, "Bia": 45}
+custo = {("Ana", "T1"): 4, ("Ana", "T2"): 2, ("Ana", "T3"): 5, ("Ana", "T4"): 3,
+         ("Bia", "T1"): 3, ("Bia", "T2"): 4, ("Bia", "T3"): 2, ("Bia", "T4"): 6}</code></pre>
+<h2>O modelo inteiro cabe na tela</h2>
+<pre><code>m = gp.Model("turmas")
+m.Params.OutputFlag = 0
+x = m.addVars(custo.keys(), vtype=GRB.BINARY, name="x")
+
+m.setObjective(x.prod(custo), GRB.MINIMIZE)
+m.addConstrs((x.sum("*", t) == 1 for t in horas), name="turma")
+m.addConstrs((gp.quicksum(horas[t] * x[p, t] for t in horas) &lt;= capacidade[p]
+              for p in capacidade), name="carga")
+m.optimize()</code></pre>
+<p><code>x[p, t]</code> vale 1 quando a pessoa <code>p</code> assume a turma <code>t</code>. As duas restrições são a regra de negócio escrita quase como se fala.</p>
+<h2>Nunca leia a solução sem olhar o status</h2>
+<pre><code>if m.Status == GRB.OPTIMAL:
+    print("Custo:", round(m.ObjVal))
+    for p, t in custo:
+        if x[p, t].X &gt; 0.5:
+            print(p, "-&gt;", t)
+else:
+    print("Sem solução ótima, status", m.Status)</code></pre>
+<p>A saída:</p>
+<pre><code>Custo: 10
+Ana -&gt; T2
+Ana -&gt; T4
+Bia -&gt; T1
+Bia -&gt; T3</code></pre>
+<p>Se as horas não couberem, o modelo não tem solução, e o programa precisa dizer isso em vez de quebrar ao ler as variáveis.</p>
+<h2>Como levar para uma aplicação web</h2>
+<p>Um desenho que recomendo para Laravel: a requisição só enfileira um job; o job chama o script Python, trocando dados em JSON; o resultado é gravado e a tela consulta. Otimização pode demorar, e o usuário não deve esperar com o navegador aberto. Defina também um <code>TimeLimit</code> no modelo.</p>
+<h2>Quando não usar</h2>
+<p>Se a escolha é simples, muda pouco ou errar não custa nada, uma ordenação resolve. E confira a licença: a que vem com o <code>pip install gurobipy</code> é limitada em tamanho e não serve para produção.</p>
+<h2>Para levar</h2>
+<ul><li>Separe decisões, objetivo e restrições antes de abrir o editor.</li><li>Trate “sem solução” como um resultado normal.</li><li>Rode o otimizador fora da requisição.</li></ul>
+            <div class="article__cta">
+                <p>Tem uma escala, rota ou distribuição feita na mão? Me conte as regras e vemos se cabe em um modelo.</p>
+                <a class="button" href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Li%20um%20artigo%20seu%20e%20quero%20conversar." target="_blank" rel="noopener">Conversar comigo</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

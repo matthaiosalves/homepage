@@ -102,30 +102,12 @@ const skills = [
 
 // Do mais recente para o mais antigo. O texto de cada um está em artigos/<slug>.html.
 const articles = [
-    {
-        slug: "fila-de-emails-wordpress",
-        tags: "WordPress · PHP",
-        title: "Uma fila de e-mails no estilo do Laravel dentro do WordPress",
-        summary: "Jobs, novas tentativas e comandos WP-CLI no plugin QuicklyPHPMailer."
-    },
-    {
-        slug: "blocos-gutenberg-acf",
-        tags: "WordPress · ACF · Vite",
-        title: "Blocos Gutenberg que se registram sozinhos",
-        summary: "Como organizei um tema com ACF PRO, Tailwind e um gerador de blocos."
-    },
-    {
-        slug: "instalacao-laravel-um-comando",
-        tags: "Laravel",
-        title: "Instalando um projeto Laravel com um comando",
-        summary: "O que o php artisan app:install faz no app-demandas."
-    },
-    {
-        slug: "links-slideshow-jetpack",
-        tags: "Open source · Jetpack",
-        title: "Links no bloco de Slideshow do Jetpack",
-        summary: "A solução com ACF que propus à equipe do Jetpack."
-    },
+    {"slug": "gurobi-python-otimizacao", "tags": "Otimização · Gurobi · Python", "title": "Sua planilha testa opções. Um otimizador prova qual é a melhor", "summary": "Um modelo de programação inteira em Gurobi e Python, do problema ao resultado."},
+    {"slug": "ddd-regra-de-negocio", "tags": "DDD · Arquitetura · PHP", "title": "Seu if de status está em seis lugares. DDD começa por aí", "summary": "Como tirar a regra de negócio dos controllers e colocá-la onde ela não pode ser burlada."},
+    {"slug": "fila-de-emails-wordpress", "tags": "WordPress · PHP", "title": "O formulário disse “enviado”. O e-mail nunca chegou", "summary": "Uma fila no estilo do Laravel dentro do WordPress, com novas tentativas e WP-CLI."},
+    {"slug": "blocos-gutenberg-acf", "tags": "WordPress · ACF · Vite", "title": "Criar um bloco não deveria começar no functions.php", "summary": "Um tema em que cada pasta é um bloco, com registro automático e gerador por linha de comando."},
+    {"slug": "instalacao-laravel-um-comando", "tags": "Laravel", "title": "Clonou o projeto e perdeu a manhã configurando?", "summary": "O que o php artisan app:install faz para preparar o app-demandas."},
+    {"slug": "links-slideshow-jetpack", "tags": "Open source · Jetpack", "title": "O slideshow não aceitava links. Em vez de esperar, propus um caminho", "summary": "A solução com ACF que propus à equipe do Jetpack, e o que eu reforçaria nela."},
 ];
 
 function el(tag, className, text) {
