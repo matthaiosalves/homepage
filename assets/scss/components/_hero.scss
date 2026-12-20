@@ -1,0 +1,41 @@
+.hero {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3.5rem;
+
+    &__photo {
+        width: 144px;
+        height: 144px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--accent);
+    }
+
+    &__role {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    &__title {
+        font-size: clamp(1.9rem, 5vw, 3rem);
+        margin-block: .5rem 1rem;
+    }
+
+    &__text {
+        max-width: 40rem;
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+
+        &__photo {
+            width: 240px;
+            height: 240px;
+            order: 2;
+        }
+    }
+}

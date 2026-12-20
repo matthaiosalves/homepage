@@ -1,11 +1,32 @@
-/*=============== REUSABLE CSS CLASSES ===============*/
-.container{
-    max-width: 968px;
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
 }
 
-.grid{
+.section {
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--border-color);
+    scroll-margin-top: 4rem;
+
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .5rem 1rem;
+        margin-bottom: 1.75rem;
+    }
+
+    &__title { font-size: 1.5rem; }
+}
+
+.grid {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+
+    // Para seções com 2 ou 4 itens, sem card sozinho na última linha.
+    &--pair { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 }

@@ -92,127 +92,88 @@ const projects = [
 ];
 
 const skills = [
-    {
-        title: "FrontEnd",
-        groups: [
-            [
-                { name: "ReactJs", level: "" },
-                { name: "VueJs", level: "" },
-            ],
-            [
-                { name: "Bootstrap", level: "" },
-                { name: "Foundation Handlebars", level: "" },
-            ]
-        ]
-    },
-    {
-        title: "BackEnd",
-        groups: [
-            [
-                { name: "Laravel", level: "" },
-                { name: "CakePHP", level: "" },
-                { name: "WordPress", level: "" }
-            ],
-            [
-                { name: "MySQL", level: "" },
-            ],
-        ]
-    }
+    { title: "Back-end", items: "PHP (Laravel, CakePHP, WordPress), Node.js, Python, APIs REST e GraphQL, JWT, OAuth" },
+    { title: "Front-end", items: "React, Vue, Nuxt, TypeScript, Tailwind CSS, Bootstrap" },
+    { title: "Dados", items: "MySQL, PostgreSQL, MongoDB, Redis" },
+    { title: "Infra e DevOps", items: "Docker, AWS (S3, EC2, Lambda, SQS, SNS, RDS), Nginx, GitHub Actions, GitLab CI" },
+    { title: "Arquitetura", items: "Microsserviços, MVC, MVVM, SOLID, Clean Code, Design Patterns" },
+    { title: "Otimização e IA", items: "Modelagem matemática, Gurobi integrado a Laravel e Python, LangChain" },
 ];
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderProjects(projects, 'projects');
-    renderSkills(skills, 'skills');
-});
+// Do mais recente para o mais antigo. O texto de cada um está em artigos/<slug>.html.
+const articles = [
+    {
+        slug: "fila-de-emails-wordpress",
+        tags: "WordPress · PHP",
+        title: "Uma fila de e-mails no estilo do Laravel dentro do WordPress",
+        summary: "Jobs, novas tentativas e comandos WP-CLI no plugin QuicklyPHPMailer."
+    },
+    {
+        slug: "blocos-gutenberg-acf",
+        tags: "WordPress · ACF · Vite",
+        title: "Blocos Gutenberg que se registram sozinhos",
+        summary: "Como organizei um tema com ACF PRO, Tailwind e um gerador de blocos."
+    },
+    {
+        slug: "instalacao-laravel-um-comando",
+        tags: "Laravel",
+        title: "Instalando um projeto Laravel com um comando",
+        summary: "O que o php artisan app:install faz no app-demandas."
+    },
+    {
+        slug: "links-slideshow-jetpack",
+        tags: "Open source · Jetpack",
+        title: "Links no bloco de Slideshow do Jetpack",
+        summary: "A solução com ACF que propus à equipe do Jetpack."
+    },
+];
 
-function renderProjects(projects, containerId) {
-    const container = document.getElementById(containerId);
-    projects.forEach(project => {
-        const article = createProjectCard(project);
-        container.appendChild(article);
-    });
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
 }
 
 function createProjectCard(project) {
-    const article = document.createElement('article');
-    article.classList.add('projects__card');
-    article.innerHTML = `
-        <img src="${project.imgSrc}" alt="" class="projects__img">
-        <div class="projects__modal">
-            <div>
-                <span class="projects__subtitle">${project.subtitle}</span>
-                <h3 class="projects__title">${project.title}</h3>
-                <a href="${project.link}" target="_blank" class="projects__button button button__small">
-                    <i class="ri-link"></i>
-                </a>
-            </div>
-        </div>
-    `;
-    return article;
+    const card = el('a', 'card work');
+    card.href = project.link;
+    card.target = '_blank';
+    card.rel = 'noopener';
+
+    const img = el('img');
+    img.src = project.imgSrc;
+    img.alt = '';
+    img.loading = 'lazy';
+
+    const body = el('div', 'work__body');
+    body.append(el('h3', '', project.title), el('span', 'card__meta', project.subtitle));
+    card.append(img, body);
+    return card;
 }
 
-function renderSkills(skills, containerId) {
-    const container = document.getElementById(containerId);
-    skills.forEach(skillArea => {
-        const areaDiv = createSkillArea(skillArea);
-        container.appendChild(areaDiv);
-    });
+function createSkillCard(skill) {
+    const card = el('div', 'card');
+    card.append(el('h3', '', skill.title), el('p', '', skill.items));
+    return card;
 }
 
-function createSkillArea(skillArea) {
-    const areaDiv = document.createElement('div');
-    areaDiv.classList.add('skills__area');
-
-    const title = document.createElement('h3');
-    title.classList.add('skills__title');
-    title.textContent = skillArea.title;
-    areaDiv.appendChild(title);
-
-    const boxDiv = document.createElement('div');
-    boxDiv.classList.add('skills__box');
-
-    skillArea.groups.forEach(group => {
-        const groupDiv = createSkillGroup(group);
-        boxDiv.appendChild(groupDiv);
-    });
-
-    areaDiv.appendChild(boxDiv);
-    return areaDiv;
+function createArticleCard(article, base) {
+    const card = el('a', 'card');
+    card.href = `${base}${article.slug}.html`;
+    card.append(
+        el('span', 'card__meta', article.tags),
+        el('h3', '', article.title),
+        el('p', '', article.summary),
+        el('span', 'card__link', 'Ler artigo →')
+    );
+    return card;
 }
 
-function createSkillGroup(group) {
-    const groupDiv = document.createElement('div');
-    groupDiv.classList.add('skills__group');
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('projects')?.append(...projects.map(createProjectCard));
+    document.getElementById('skills')?.append(...skills.map(createSkillCard));
 
-    group.forEach(skill => {
-        const dataDiv = createSkillData(skill);
-        groupDiv.appendChild(dataDiv);
-    });
-
-    return groupDiv;
-}
-
-function createSkillData(skill) {
-    const dataDiv = document.createElement('div');
-    dataDiv.classList.add('skills__data');
-
-    const icon = document.createElement('i');
-    icon.classList.add('ri-checkbox-circle-line');
-    dataDiv.appendChild(icon);
-
-    const skillInfo = document.createElement('div');
-
-    const skillName = document.createElement('h3');
-    skillName.classList.add('skills__name');
-    skillName.textContent = skill.name;
-    skillInfo.appendChild(skillName);
-
-    const skillLevel = document.createElement('span');
-    skillLevel.classList.add('skills__level');
-    skillLevel.textContent = skill.level;
-    skillInfo.appendChild(skillLevel);
-
-    dataDiv.appendChild(skillInfo);
-
-    return dataDiv;
-}
+    const list = document.getElementById('articles');
+    list?.append(...articles.map(article => createArticleCard(article, list.dataset.base)));
+});

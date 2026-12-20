@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artigos — Matheus Alves</title>
+    <meta name="description" content="Artigos sobre WordPress, Laravel e open source.">
+    <meta property="og:title" content="Artigos — Matheus Alves">
+    <meta property="og:description" content="Artigos sobre WordPress, Laravel e open source.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="article">
+            <h1>Artigos</h1>
+            <p>Notas sobre o que já construí.</p>
+        </section>
+        <div class="grid grid--pair" id="articles" data-base="" style="padding-bottom:3rem"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

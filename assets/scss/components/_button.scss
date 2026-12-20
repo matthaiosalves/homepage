@@ -1,33 +1,36 @@
-/*=============== BUTTONS ===============*/
-.button{
+.button {
     display: inline-flex;
     align-items: center;
-    column-gap: .5rem;
-    background-color: var(--first-color);
-    color: #fff;
-    padding: 1.15rem 1.5rem;
-    border-radius: .5rem;
-    transition: .3s;
-    box-shadow: 0 8px 24px hsla(var(--hue), var(--sat), var(--lig), .25);
+    gap: .5rem;
+    padding: .7rem 1.15rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+    font-size: .93rem;
 
-    & i{
-        font-size: 1.25rem;
+    &:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--accent-contrast);
     }
 
-    &:hover{
-        background-color: var(--first-color-alt);
-    }
-
-    &__small{
-        padding: .75rem;
-        box-shadow: none;
-    }
-    &__gray{
-        background-color: var(--text-color-lighten);
+    &--ghost {
+        background: transparent;
+        border-color: var(--border-color);
         color: var(--title-color);
 
-        &:hover{
-            background-color: var(--text-color-light);
+        &:hover {
+            background: transparent;
+            border-color: var(--accent);
+            color: var(--accent);
         }
     }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
 }

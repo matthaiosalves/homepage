@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocos Gutenberg que se registram sozinhos — Matheus Alves</title>
+    <meta name="description" content="Um tema WordPress com ACF PRO, Tailwind, Vite e gerador de blocos.">
+    <meta property="og:title" content="Blocos Gutenberg que se registram sozinhos — Matheus Alves">
+    <meta property="og:description" content="Um tema WordPress com ACF PRO, Tailwind, Vite e gerador de blocos.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/blocos-gutenberg-acf.html">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article">
+            <a href="index.html">← Artigos</a>
+            <h1>Blocos Gutenberg que se registram sozinhos</h1>
+            <p class="article__meta">WordPress · ACF · Vite</p>
+
+            <p>Criar um bloco com ACF costuma repetir os mesmos passos: registrar, apontar o template, carregar CSS e JavaScript e ligar os campos. No wp-performance-theme, isso virou convenção de pastas.</p>
+
+            <h2>Uma pasta por bloco</h2>
+<pre><code>blocks/hero/
+  block.json
+  render.php
+  index.css
+  index.js</code></pre>
+            <p>A classe <code>RegisterBlocks</code> percorre <code>blocks/</code> e registra cada pasta que tenha um <code>block.json</code>. O CSS e o JavaScript do bloco são enfileirados por ele, com a data de modificação do arquivo como versão. Se existir uma classe de campos com o nome correspondente (<code>HeroFields</code> para <code>hero</code>), ela também é registrada.</p>
+
+            <h2>Gerando um bloco novo</h2>
+<pre><code>npm run make:block nome-do-bloco</code></pre>
+            <p>O comando cria a estrutura do bloco, sem registro manual depois.</p>
+
+            <h2>Build</h2>
+            <p>O Tailwind CSS cuida dos estilos e o Vite empacota os arquivos, com recarga automática no desenvolvimento. O tema exige PHP 8.0, WordPress 6.0 e ACF PRO.</p>
+
+            <p><a href="https://github.com/matthaiosalves/wp-performance-theme" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

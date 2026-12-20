@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalando um projeto Laravel com um comando — Matheus Alves</title>
+    <meta name="description" content="O comando app:install do app-demandas.">
+    <meta property="og:title" content="Instalando um projeto Laravel com um comando — Matheus Alves">
+    <meta property="og:description" content="O comando app:install do app-demandas.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/instalacao-laravel-um-comando.html">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article">
+            <a href="index.html">← Artigos</a>
+            <h1>Instalando um projeto Laravel com um comando</h1>
+            <p class="article__meta">Laravel</p>
+
+            <p>O app-demandas é um sistema Laravel 12 para gerenciar categorias e demandas, com API REST. Para quem clona o projeto, a preparação do ambiente é um comando Artisan:</p>
+<pre><code>composer install
+php artisan app:install --fresh</code></pre>
+
+            <h2>O que o comando faz</h2>
+            <ul>
+                <li>Cria o <code>.env</code> a partir do <code>.env.example</code>, se ele não existir.</li>
+                <li>Gera a <code>APP_KEY</code>.</li>
+                <li>Cria o banco MySQL, se ainda não existir.</li>
+                <li>Usa o cache em memória durante a instalação, para não depender de uma tabela que ainda não foi criada.</li>
+                <li>Roda migrations e seeders e limpa os caches.</li>
+            </ul>
+            <p>Atenção: <code>--fresh</code> recria as tabelas e apaga os dados.</p>
+
+            <h2>A API</h2>
+            <p>A listagem de demandas aceita filtros por data, período e categoria, é paginada e devolve junto o total do mês atual.</p>
+
+            <p><a href="https://github.com/matthaiosalves/app-demandas" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

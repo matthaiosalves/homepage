@@ -1,28 +1,46 @@
-/*=============== BASE ===============*/
-*{
+*, *::before, *::after {
     box-sizing: border-box;
-    padding: 0;
     margin: 0;
+    padding: 0;
 }
 
-body{
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
     font-family: var(--body-font);
-    font-size: var(--normal-font-size);
-    background-color: var(--body-color);
+    font-size: 1rem;
+    line-height: 1.65;
+    background: var(--body-color);
     color: var(--text-color);
-    transition: .3s; /* For animation dark mode */
 }
-h1,h2,h3{
+
+h1, h2, h3 {
     color: var(--title-color);
-    font-weight: 600;  
+    line-height: 1.25;
+    letter-spacing: -.015em;
 }
-ul{
-    list-style: none;
-}
-a{
+
+ul { list-style: none; }
+
+a {
+    color: var(--accent);
     text-decoration: none;
+
+    &:hover { color: var(--accent-hover); }
 }
-img{
+
+img {
+    display: block;
     max-width: 100%;
-    height: auto;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }

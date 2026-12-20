@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma fila de e-mails no estilo do Laravel dentro do WordPress — Matheus Alves</title>
+    <meta name="description" content="Jobs, novas tentativas e WP-CLI no plugin QuicklyPHPMailer.">
+    <meta property="og:title" content="Uma fila de e-mails no estilo do Laravel dentro do WordPress — Matheus Alves">
+    <meta property="og:description" content="Jobs, novas tentativas e WP-CLI no plugin QuicklyPHPMailer.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/artigos/fila-de-emails-wordpress.html">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="../assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="../index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="../index.html#github">Projetos</a>
+                <a href="../index.html#trabalhos">Trabalhos</a>
+                <a href="../artigos/index.html">Artigos</a>
+                <a href="../index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article">
+            <a href="index.html">← Artigos</a>
+            <h1>Uma fila de e-mails no estilo do Laravel dentro do WordPress</h1>
+            <p class="article__meta">WordPress · PHP</p>
+
+            <p>Enviar e-mail durante a requisição do formulário deixa o visitante esperando o servidor SMTP e, se o envio falha, a mensagem pode se perder. No QuicklyPHPMailer, o formulário grava a mensagem numa fila e o envio acontece depois.</p>
+
+            <h2>Como o envio funciona</h2>
+            <ul>
+                <li>O envio usa o <code>wp_mail()</code> do WordPress, e o SMTP configurado vale só para os e-mails do plugin.</li>
+                <li>A fila fica em tabelas próprias. O WP-Cron processa lotes curtos, de até 20 jobs, e para de pegar novos depois de 30 segundos.</li>
+                <li>Cada job tem 3 tentativas. Esgotadas, ele fica listado no painel, onde pode ser reenviado ou excluído.</li>
+            </ul>
+
+            <h2>Um job</h2>
+<pre><code>final class AvisarCrm extends Job
+{
+    public function __construct(private readonly int $leadId) {}
+
+    public function payload(): array { return [$this-&gt;leadId]; }
+
+    public function handle(): void
+    {
+        // Lance uma exceção para tentar de novo.
+    }
+}
+
+AvisarCrm::dispatch(42)-&gt;onQueue('alta')-&gt;delay(5 * MINUTE_IN_SECONDS);</code></pre>
+
+            <h2>Quando o WP-Cron não basta</h2>
+            <p>O WP-Cron depende de visitas. Para processar na hora, há um worker via WP-CLI, que pode rodar sob Supervisor ou systemd:</p>
+<pre><code>wp quickly queue:work --queue=alta,default
+wp quickly queue:failed
+wp quickly queue:retry all</code></pre>
+
+            <h2>Proteções do formulário</h2>
+            <p>Nonce, campo isca contra robôs e limite de 5 envios por IP a cada 10 minutos. A senha SMTP pode ficar numa constante no <code>wp-config.php</code>, fora do banco.</p>
+
+            <p><a href="https://github.com/matthaiosalves/QuicklyPHPMailer" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

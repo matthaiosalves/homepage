@@ -1,0 +1,51 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--body-color);
+    border-bottom: 1px solid var(--border-color);
+
+    &__bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 1rem;
+        padding-block: .75rem;
+    }
+
+    &__brand {
+        font-weight: 700;
+        color: var(--title-color);
+    }
+
+    &__nav {
+        display: flex;
+        gap: 1.25rem;
+        font-size: .9rem;
+        font-weight: 500;
+
+        a { color: var(--text-color); }
+        a:hover { color: var(--accent); }
+    }
+
+    &__theme {
+        border: 0;
+        background: none;
+        color: var(--title-color);
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+}
+
+/* No celular a navegação desce para uma segunda linha. */
+@media (max-width: 575px) {
+    .header__nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: .5rem;
+    }
+
+    .section { scroll-margin-top: 6rem; }
+}

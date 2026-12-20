@@ -4,99 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="assets/img/fav.gif" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <title>Matheus Alves — Engenheiro de Software</title>
+    <meta name="description" content="Engenheiro de Software Sênior em Brasília: PHP, Laravel, WordPress e JavaScript. Projetos, open source e artigos.">
+    <meta property="og:title" content="Matheus Alves — Engenheiro de Software">
+    <meta property="og:description" content="Engenheiro de Software Sênior em Brasília: PHP, Laravel, WordPress e JavaScript. Projetos, open source e artigos.">
+    <meta property="og:url" content="https://matheus-alves.netlify.app/">
+    <meta property="og:image" content="https://matheus-alves.netlify.app/assets/img/perfil.jpeg">
+    <link rel="shortcut icon" href="assets/img/fav.gif">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css">
     <link rel="stylesheet" href="assets/css/styles.css">
-
-    <title>Portfolio - Matheus Alves</title>
+    <script>
+        const theme = localStorage.getItem('selected-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark-theme')
+        }
+    </script>
 </head>
 
 <body>
-
-    <script defer src="assets/js/data.js"></script>
-
-    <header class="profile container">
-
-        <i class="ri-moon-line change-theme" id="theme-button"></i>
-
-        <div class="profile__container grid">
-            <div class="profile__data">
-                <div class="profile__border">
-                    <div class="profile__perfil">
-                        <img src="assets/img/perfil.jpeg" alt="">
-                    </div>
-                </div>
-
-                <h2 class="profile__name">Matheus Alves</h2>
-                <h3 class="profile__profession">Engenheiro de Software</h3>
-
-                <ul class="profile__social">
-                    <a href="https://www.linkedin.com/in/matheusalveso/" target="_blank" class="profile__social-link">
-                        <i class="ri-linkedin-box-line"></i>
-                    </a>
-                    <a href="https://github.com/matthaiosalves" target="_blank" class="profile__social-link">
-                        <i class="ri-github-line"></i>
-                    </a>
-                </ul>
-            </div>
-
-            <div class="profile__info grid" style="display:flex;justify-content:center;">
-                <div class="profile__info-group">
-                    <p class="profile__info-description">
-                        Scientia potentia est
-                    </p>
-                </div>
-            </div>
-
-            <div class="profile__buttons">
-                <a href="https://www.linkedin.com/in/matheusalveso/overlay/1753706227515/single-media-viewer/?profileId=ACoAADJUMMIBEgtpCZFEWIcSWpd0l58bzqyUTo0"
-                    class="button" target="_blank">
-                    Acessar CV <i class="ri-download-line"></i>
-                </a>
-
-                <div class="profile__buttons-small">
-
-                    <a href="https://api.whatsapp.com/send?phone=+5561985811224&text=Olá, estou interessados em vossos serviços"
-                        target="_blank" class="button button__small button__gray">
-                        <i class="ri-whatsapp-line"></i>
-                    </a>
-
-                    <a href="mailto:matheusalveso@outlook.com" target="_blank"
-                        class="button button__small button__gray">
-                        <i class="ri-messenger-line"></i>
-                    </a>
-                </div>
-            </div>
+    <header class="header">
+        <div class="container header__bar">
+            <a class="header__brand" href="index.html">Matheus Alves</a>
+            <nav class="header__nav" aria-label="Principal">
+                <a href="index.html#github">Projetos</a>
+                <a href="index.html#trabalhos">Trabalhos</a>
+                <a href="artigos/index.html">Artigos</a>
+                <a href="index.html#contato">Contato</a>
+            </nav>
+            <button class="header__theme" id="theme-button" type="button"><i class="ri-moon-line"></i></button>
         </div>
     </header>
 
+    <main class="container">
+        <section class="hero">
+            <img class="hero__photo" src="assets/img/perfil.jpeg" alt="Foto de Matheus Alves" width="240" height="240">
+            <div>
+                <p class="hero__role">Engenheiro de Software Sênior · Brasília, DF</p>
+                <h1 class="hero__title">PHP, Laravel, WordPress e JavaScript</h1>
+                <p class="hero__text">Desenvolvo aplicações escaláveis e performáticas, com foco em eficiência e segurança. Hoje também curso mestrado em Modelagem Computacional e Sistemas na Unimontes.</p>
+                <div class="actions">
+                    <a href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." class="button" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Falar comigo</a>
+                    <a href="https://github.com/matthaiosalves" class="button button--ghost" target="_blank" rel="noopener"><i class="ri-github-line"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/matheusalveso/" class="button button--ghost" target="_blank" rel="noopener"><i class="ri-linkedin-box-line"></i> LinkedIn</a>
+                </div>
+            </div>
+        </section>
 
-    <main class="main">
-        <section class="filters container">
-
-            <ul class="filters__content">
-                <button class="filters__button filter-tab-active" data-target="#projects">
-                    Projetos
-                </button>
-                <button class="filters__button" data-target="#skills">
-                    Habilidades
-                </button>
-            </ul>
-
-            <div class="filters__sections">
-                <div class="projects__content grid filters__active" data-content id="projects"></div>
-                <div class="skills__content grid" data-content id="skills"></div>
+        <section class="section" id="open-source">
+            <div class="section__head">
+                <h2 class="section__title">Contribuição open source</h2>
+                
+            </div>
+            <div class="card highlight">
+                <h3>Jetpack (Automattic): links personalizados no bloco de Slideshow</h3>
+                <p>Propus uma solução em PHP e JavaScript, com ACF, para adicionar links aos slides. A equipe do Jetpack agradeceu a contribuição e a referenciou na discussão original da funcionalidade.</p>
+                <p><a href="artigos/links-slideshow-jetpack.html">Ler o artigo</a> · <a href="https://github.com/Automattic/jetpack/issues/29305" target="_blank" rel="noopener">Ver a issue</a></p>
+            </div>
+        </section>
+        <section class="section" id="github">
+            <div class="section__head">
+                <h2 class="section__title">Projetos no GitHub</h2>
+                <a href="https://github.com/matthaiosalves?tab=repositories" target="_blank" rel="noopener">Todos os repositórios →</a>
+            </div>
+            <div class="grid grid--pair">
+                <a class="card" href="https://github.com/matthaiosalves/wp-performance-theme" target="_blank" rel="noopener">
+                    <h3>wp-performance-theme</h3>
+                    <p>Tema WordPress focado em performance, com CLI que gera blocos Gutenberg.</p>
+                    <span class="card__meta">ACF PRO · Tailwind · Vite</span>
+                    <span class="card__link">Ver no GitHub →</span>
+                </a>
+                <a class="card" href="https://github.com/matthaiosalves/QuicklyPHPMailer" target="_blank" rel="noopener">
+                    <h3>QuicklyPHPMailer</h3>
+                    <p>Formulário de contato com envio por SMTP, fila com novas tentativas e comandos WP-CLI.</p>
+                    <span class="card__meta">PHP · WordPress</span>
+                    <span class="card__link">Ver no GitHub →</span>
+                </a>
+                <a class="card" href="https://github.com/matthaiosalves/app-demandas" target="_blank" rel="noopener">
+                    <h3>app-demandas</h3>
+                    <p>Gestão de categorias e demandas, com API REST e instalação por um comando.</p>
+                    <span class="card__meta">Laravel · MySQL</span>
+                    <span class="card__link">Ver no GitHub →</span>
+                </a>
+                <a class="card" href="https://github.com/matthaiosalves/vlibras-wordpress" target="_blank" rel="noopener">
+                    <h3>vlibras-wordpress</h3>
+                    <p>Plugin que leva o VLibras (tradução para Libras) a sites WordPress.</p>
+                    <span class="card__meta">PHP · WordPress</span>
+                    <span class="card__link">Ver no GitHub →</span>
+                </a>
+            </div>
+        </section>
+        <section class="section" id="artigos">
+            <div class="section__head">
+                <h2 class="section__title">Artigos</h2>
+                
+            </div>
+            <div class="grid grid--pair" id="articles" data-base="artigos/"></div>
+        </section>
+        <section class="section" id="trabalhos">
+            <div class="section__head">
+                <h2 class="section__title">Trabalhos entregues</h2>
+                
+            </div>
+            <div class="grid" id="projects"></div>
+        </section>
+        <section class="section" id="stack">
+            <div class="section__head">
+                <h2 class="section__title">Stack</h2>
+                
+            </div>
+            <div class="grid" id="skills"></div>
+        </section>
+        <section class="section" id="sobre">
+            <div class="section__head">
+                <h2 class="section__title">Formação e idiomas</h2>
+                
+            </div>
+            <div class="grid grid--pair">
+                <div class="card">
+                    <h3>Formação</h3>
+                    <p>Mestrado em Modelagem Computacional e Sistemas, Unimontes (2026–2028, em andamento)</p>
+                    <p>Pós-graduação em Segurança da Informação, Gran</p>
+                    <p>Análise e Desenvolvimento de Sistemas, UNIPLAN</p>
+                </div>
+                <div class="card">
+                    <h3>Idiomas</h3>
+                    <p>Português (nativo)</p>
+                    <p>Espanhol (C2)</p>
+                    <p>Inglês (B2)</p>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="contato">
+            <div class="section__head">
+                <h2 class="section__title">Contato</h2>
+                
+            </div>
+            <div class="actions">
+                <a href="https://api.whatsapp.com/send?phone=5561985811224&text=Ol%C3%A1%2C%20Matheus!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." class="button" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> WhatsApp</a>
+                <a class="button button--ghost" href="mailto:matheusalveso@outlook.com"><i class="ri-mail-line"></i> matheusalveso@outlook.com</a>
             </div>
         </section>
     </main>
 
-    <footer class="footer container">
-        <span class="footer__copy">
-            &#169; Matheus Alves
-        </span>
+    <footer class="footer">
+        <div class="container">&#169; Matheus Alves</div>
     </footer>
 
-    <script src="assets/js/scrollreveal.min.js"></script>
+    <script src="assets/js/data.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 
